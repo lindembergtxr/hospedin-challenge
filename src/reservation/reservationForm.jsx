@@ -23,7 +23,7 @@ export function ReservationForm({ onSubmit }) {
     return (
         <form onSubmit={handleSubmit} noValidate>
             <header className="flex justify-center w-full mb-10">
-                <h2 className="font-bold text-center text-xl uppercase">
+                <h2 className="font-bold text-center text-xl uppercase text-primary-dark">
                     Calculadora de tarifário
                 </h2>
             </header>
