@@ -1,3 +1,5 @@
+import { differenceInDays, isBefore, startOfDay } from 'date-fns'
+
 export const accommodations = {
     gardenSuite: {
         id: 'gardenSuite',
@@ -29,34 +31,34 @@ export function validateForm(data) {
     const newErrors = {}
     const today = startOfDay(new Date())
 
-    if (!data.accommodationType) errors.accommodationType = MESSAGES.REQUIRED
+    if (!data.accommodationType) newErrors.accommodationType = MESSAGES.REQUIRED
 
-    if (!data.adults || data.adults < 1) errors.adults = MESSAGES.MIN_ADULTS
+    if (!data.adults || data.adults < 1) newErrors.adults = MESSAGES.MIN_ADULTS
 
-    const checkInDate = data.checkIn ? new Date(data.checkIn) : null
-    const checkOutDate = data.checkOut ? new Date(data.checkOut) : null
+    const checkInDate = data.checkIn ? new Date(data.checkIn + 'T00:00:00') : null
+    const checkOutDate = data.checkOut ? new Date(data.checkOut + 'T00:00:00') : null
 
     if (!checkInDate) {
-        errors.checkIn = MESSAGES.REQUIRED
+        newErrors.checkIn = MESSAGES.REQUIRED
     } else if (isBefore(checkInDate, today)) {
-        errors.checkIn = MESSAGES.PAST_DATE
+        newErrors.checkIn = MESSAGES.PAST_DATE('Check-in')
     }
 
     if (!checkOutDate) {
-        errors.checkOut = MESSAGES.REQUIRED
+        newErrors.checkOut = MESSAGES.REQUIRED
     } else if (isBefore(checkOutDate, today)) {
-        errors.checkOut = MESSAGES.PAST_DATE
+        newErrors.checkOut = MESSAGES.PAST_DATE('Check-out')
     }
 
-    if (checkInDate && checkOutDate && !errors.checkIn && !errors.checkOut) {
+    if (checkInDate && checkOutDate && !newErrors.checkIn && !newErrors.checkOut) {
         if (checkOutDate <= checkInDate) {
-            errors.checkOut = MESSAGES.INVALID_RANGE
+            newErrors.checkOut = MESSAGES.INVALID_RANGE
         } else {
             const accommodation = accommodations[data.accommodationType]
             const numOfNights = differenceInDays(checkOutDate, checkInDate)
 
             if (accommodation && numOfNights < accommodation.minStay) {
-                errors.checkOut = MESSAGES.minStay(accommodation.minStay)
+                newErrors.checkOut = MESSAGES.minStay(accommodation.minStay)
             }
         }
     }
