@@ -2,6 +2,25 @@
 
 @import './assets//fonts.css';
 
+@theme {
+    --color-primary: #765aa6;
+    --color-primary-dark: #634c8d;
+    --color-accent: #fbde63;
+    --color-accent-dark: #f3c506;
+    --color-secondary: #20334a;
+    --color-secondary-dark: #1e3045;
+}
+
 html {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-width: 100vw;
     font-family: 'Inter Variable', sans-serif;
+    background-color: var(--color-primary);
+}
+
+#root {
+    display: flex;
+    min-height: 100vh;
+    min-width: 100vw;
 }
