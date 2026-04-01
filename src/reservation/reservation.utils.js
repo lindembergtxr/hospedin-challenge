@@ -90,8 +90,8 @@ export function calculateTarifario(formData) {
     if (numWeekends > 0) {
         rates.modifiers.push({
             id: 'weekendDiscount',
-            label: `Desconto de fim de semana (${numWeekends} dias)`,
-            isDiscount: true,
+            label: `Tarifa de fim de semana (${numWeekends} dias)`,
+            isDiscount: false,
             amount: numWeekends * (accommodation.rate * 0.2),
         })
     }

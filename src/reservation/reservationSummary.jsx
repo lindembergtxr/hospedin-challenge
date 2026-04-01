@@ -3,6 +3,8 @@ import Button from '../common/button'
 export function ReservationSummary({ receipt, reset }) {
     return (
         <>
+            <h2 className="font-semibold text-md mb-8">✅ Tarifário caclulado com sucesso!</h2>
+
             <section>
                 <dl className="flex flex-col gap-2">
                     <div className="flex justify-between items-baseline border-b border-gray-100 pb-2">
@@ -25,7 +27,12 @@ export function ReservationSummary({ receipt, reset }) {
                     <table className="w-full border-separate border-spacing-y-2 mt-4">
                         <tbody>
                             <tr>
-                                <td className="w-full">{receipt.rates.base.label}</td>
+                                <td className="w-full">
+                                    {receipt.rates.base.label}
+                                    <span class="text-sm text-gray-400 ml-1">
+                                        ({receipt.stayLength} × R$ {receipt.accommodation.rate}.00)
+                                    </span>
+                                </td>
                                 <td className="whitespace-nowrap">
                                     R$ {receipt.rates.base.amount}.00
                                 </td>
@@ -35,7 +42,7 @@ export function ReservationSummary({ receipt, reset }) {
                                 <tr key={item.id}>
                                     <td className="w-full pl-4">{item.label}</td>
                                     <td
-                                        className={`whitespace-nowrap ${item.isDiscount ? 'text-green-700' : 'text-red-700'}`}
+                                        className={`whitespace-nowrap ${item.isDiscount ? 'text-green-700' : 'text-black'}`}
                                     >
                                         R$ {item.amount}.00
                                     </td>
@@ -52,7 +59,11 @@ export function ReservationSummary({ receipt, reset }) {
                             {receipt.rates.globalModifiers.map((modifier) => (
                                 <tr key={modifier.id}>
                                     <td className="w-full px-4">{modifier.label}</td>
-                                    <td className="whitespace-nowrap">R$ {modifier.amount}.00</td>
+                                    <td
+                                        className={`whitespace-nowrap ${modifier.isDiscount ? 'text-green-700' : 'text-black'}`}
+                                    >
+                                        R$ {modifier.amount}.00
+                                    </td>
                                 </tr>
                             ))}
                         </tbody>
