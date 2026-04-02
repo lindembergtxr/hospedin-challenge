@@ -2,6 +2,7 @@ import Field from '../common/field'
 import Button from '../common/button'
 import Input from '../common/input'
 import Select from '../common/select'
+import { getTodayString } from '../utils/dates'
 
 import { useReservationForm } from './reservation.hooks'
 import { accommodations } from './reservation.utils'
@@ -61,7 +62,7 @@ export function ReservationForm({ onSubmit }) {
                     required
                     ariaDescribedBy={errors.checkIn ? 'check-in-error' : undefined}
                     ariaInvalid={!!errors.checkIn}
-                    min={new Date().toISOString().split('T')[0]}
+                    min={getTodayString()}
                     value={checkIn}
                     onChange={(evt) => setCheckIn(evt.target.value)}
                 />
@@ -75,7 +76,7 @@ export function ReservationForm({ onSubmit }) {
                     required
                     ariaDescribedBy={errors.checkOut ? 'check-out-error' : undefined}
                     ariaInvalid={!!errors.checkOut}
-                    min={new Date().toISOString().split('T')[0]}
+                    min={getTodayString()}
                     value={checkOut}
                     onChange={(evt) => setCheckOut(evt.target.value)}
                 />
