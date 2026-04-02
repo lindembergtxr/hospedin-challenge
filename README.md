@@ -69,9 +69,27 @@ Esse projeto tem responsividade o suficiente para ser funcional e legível, mas 
 
 ### Arquitetura de pastas
 
-Esse projeto foi estruturado em uma arquitetura focada em feature. Claro que, pelo tamanho, acabou tendo uma única feature de verdade: `Reservation`.
+Esse projeto foi estruturado em uma arquitetura baseada no Clean Architecture e focada em feature.
 
-Dentro de cada pasta de feature, há o desmembramento dos arquivos por responsabilidade. Então um arquivo `reservation.hooks.js` e `reservation.utils.js`, além dos componentes React. Para projetos maiores, teriam arquivos para tipos (`.types.ts` se o projeto fosse em TS), `.adapters.js`, `.services.js`, etc.
+#### `src/assets`
+
+Pasta para coisas como fontes, ícones, imagens, SVGs.
+
+#### `src/common`
+
+Pasta para componentes react reutilizáveis, em sua maioria componentes de UI, mas não só isso.
+
+#### `src/reservations`
+
+Normalmente faço `src/features`, mas esse projeto acabou tendo uma única feature, então deixei o `reservation` direto.
+
+Dentro de cada feature há o desmembramento dos arquivos por responsabilidade. Por exemplo `reservation.hooks.js` e `reservation.utils.js`
+
+Para projetos maiores, teria arquivos `.types.ts` (se o projeto for em TS), `.adapters.js`, `.services.js`, etc. Isso tudo é pra separar as responsabilidades de cada uma das entidades.
+
+#### `src/utils`
+
+Pasta para funções utilitárias. No momento só tem o gerador de IDs. Mas com o crescimento do projeto incluiria parsers de data, parsers de string. Funções genéricas, não específicas e que podem ser usadas em vários lugares.
 
 #### Legibilidade
 
