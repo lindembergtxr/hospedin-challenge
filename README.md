@@ -107,3 +107,9 @@ Seguindo essa estrutura é possível expandir esses componentes, adicionando var
 - Adicionar skeletons como loading state
 - Adicionar um histórico para exibir os cálculos anteriores
 - Utilizar o `useId()` para evitar que haja conflito nos componentes de formulário. Hoje o ID é definido pelo usuário. Como o componente pode ser usado em qualquer lugar, não há garantia que que sejam realmente únicos. Com esses hook é possivel ter essa garantia.
+
+## Screenshots
+
+![Tela formulário vazio](./src/assets/images/screenshot2.png)
+![Tela formulário Erro](./src/assets/images/screenshot3.png)
+![Tela resultado](./src/assets/images/screenshot4.png)
