@@ -29,7 +29,7 @@ export function ReservationSummary({ receipt, reset }) {
                             <tr>
                                 <td className="w-full">
                                     {receipt.rates.base.label}
-                                    <span class="text-sm text-gray-400 ml-1">
+                                    <span className="text-sm text-gray-400 ml-1">
                                         ({receipt.stayLength} × R$ {receipt.accommodation.rate}.00)
                                     </span>
                                 </td>

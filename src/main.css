@@ -11,6 +11,13 @@
     --color-secondary-dark: #1e3045;
 }
 
+@supports (-webkit-hyphens: none) {
+    select {
+        appearance: none;
+        -webkit-appearance: none;
+    }
+}
+
 html {
     box-sizing: border-box;
     min-height: 100vh;
