@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { validateForm } from './reservation.utils'
 
 export function useReservationForm(onSubmit) {
+    const [loading, setLoading] = useState(false)
     const [errors, setErrors] = useState({})
 
     const [checkIn, setCheckIn] = useState('')
@@ -23,7 +24,12 @@ export function useReservationForm(onSubmit) {
         }
 
         setErrors({})
-        onSubmit?.(formData)
+        setLoading(true)
+
+        setTimeout(() => {
+            setLoading(false)
+            onSubmit?.(formData)
+        }, 1200)
     }
 
     return {
@@ -36,6 +42,7 @@ export function useReservationForm(onSubmit) {
         adults,
         setAdults,
         errors,
+        loading,
         handleSubmit,
     }
 }

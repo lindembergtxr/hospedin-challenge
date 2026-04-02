@@ -17,6 +17,7 @@ export function ReservationForm({ onSubmit }) {
         adults,
         setAdults,
         errors,
+        loading,
         handleSubmit,
     } = useReservationForm(onSubmit)
 
@@ -96,7 +97,9 @@ export function ReservationForm({ onSubmit }) {
             </Field>
 
             <footer className="flex justify-center items-center w-full mt-6">
-                <Button type="submit">Calcular valor da estadia</Button>
+                <Button type="submit" disabled={loading}>
+                    {loading ? 'Calculando...' : 'Calcular valor da estadia'}
+                </Button>
             </footer>
         </form>
     )
